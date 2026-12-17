@@ -1,0 +1,18 @@
+:root{color-scheme:dark;--bg:#0a1220;--card:#121e33;--fg:#eaf2ff;--muted:#9fb0cb;--line:#263a5c;--accent:#2ee6c5;--on:#04201b;--led:#ffc43d;--bad:#ff7a7a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 "Cairo",system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:16px}
+a{color:var(--accent)}
+input,select,textarea,button,.btn{font:inherit;border-radius:10px;border:1px solid var(--line);padding:9px 14px;background:var(--card);color:var(--fg);min-width:0}
+button,.btn{background:var(--accent);color:var(--on);border:0;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.danger{background:var(--bad);color:#2b0505}
+:focus-visible{outline:3px solid var(--led);outline-offset:2px}
+form,.stack{display:grid;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;overflow-wrap:anywhere}
+.card .card,.card input,.card textarea{background:var(--bg)}
+.card p{margin:0 0 6px;white-space:pre-wrap}.card h3{margin:0}
+.done{opacity:.55}
+#msg{color:var(--led)}
+#login{max-width:360px}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Botrix</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="panel.css?v=4">
+<style>
+html{scroll-behavior:smooth}
+body{background:var(--bg) radial-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px}
+main{max-width:1000px}
+nav{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center}
+nav b{font-size:1.6rem;font-weight:900;color:var(--accent);margin-inline-end:auto;direction:ltr}
+nav a{color:var(--fg);text-decoration:none}
+section{padding-block:36px}
+h1{font-size:clamp(2.1rem,7vw,3.8rem);font-weight:900;line-height:1.35;margin:0 0 8px;background:linear-gradient(90deg,var(--accent),var(--led));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:1.9rem;margin:0 0 16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.grid .card{display:flex;flex-direction:column;gap:6px;transition:transform .2s,border-color .2s}
+.grid .card:hover{transform:translateY(-6px);border-color:var(--accent)}
+.grid button{margin-top:auto}
+.num{font-size:2.6rem;font-weight:900;color:var(--led);line-height:1}
+.price{color:var(--accent);font-weight:700}
+svg{width:100%;height:auto;max-height:230px}
+.wire{fill:none;stroke:var(--fg);stroke-width:4;stroke-linecap:round}
+#arm{stroke:var(--bad);stroke-width:6;stroke-linecap:round;transform-origin:110px 40px;transform:rotate(-28deg);transition:transform .25s}
+#glow,#rays{opacity:0}#bulb{fill:var(--card);stroke:var(--fg);stroke-width:4}
+.lit #arm{transform:none}.lit #bulb{fill:var(--led);fill-opacity:var(--p)}.lit #glow{opacity:calc(var(--p)*.4)}.lit #rays{opacity:var(--p)}
+#board{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;direction:ltr;max-width:320px;width:100%;margin:auto}
+#board div{aspect-ratio:1;background:var(--bg);border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;font-size:1.7rem}
+#pad{direction:ltr;display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center}
+#pad button{font-size:1.3rem}
+#wa{position:fixed;bottom:16px;left:16px}
+footer{padding-block:24px;color:var(--muted)}
+@media (max-width:700px){.two{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<nav><b>Botrix</b><a href="#levels">Courses</a><a href="#game">Play</a><a href="#services">Services</a><a href="#order">Book</a></nav>
+<section class="two">
+ <div><h1 id="headline">From your first LED to your first robot</h1>
+  <p id="intro">We teach hands-on engineering to students from age 9, and build engineering projects from idea to model.</p>
+  <a class="btn" href="#order">Book your place</a></div>
+ <div class="card stack" id="circuit" style="--p:.8">
+  <svg viewBox="0 0 300 210" role="img" aria-label="Circuit with a battery, a switch and a bulb">
+   <circle id="glow" cx="240" cy="110" r="55" fill="#ffc43d"/>
+   <path class="wire" d="M40 90V40H110M180 40H240V80M240 140V180H40V120M22 90H58M31 120H49"/>
+   <line id="arm" x1="110" y1="40" x2="180" y2="40"/><circle id="bulb" cx="240" cy="110" r="30"/>
+   <path id="rays" stroke="#ffc43d" stroke-width="5" stroke-linecap="round" d="M286 110h10M272 78l8-8M272 142l8 8M208 78l-8-8M208 142l-8 8"/>
+  </svg>
+  <button id="sw" type="button" aria-pressed="false">Turn the switch on</button>
+  <label class="stack">Brightness<input id="power" type="range" min="10" max="100" value="80"></label>
+ </div>
+</section>
+<section id="levels"><h2>Courses</h2><div class="grid" id="courses"></div></section>
+<section id="game"><h2>Drive the robot 🤖</h2>
+ <div class="two">
+  <div id="board" aria-label="Game board"></div>
+  <div class="stack"><p>Move the robot and collect the 3 bulbs 💡 in as few moves as you can. Use the buttons or your keyboard arrows.</p>
+   <div id="pad"><span></span><button type="button" data-d="0,-1" aria-label="Up">↑</button><span></span><button type="button" data-d="-1,0" aria-label="Left">←</button><button type="button" data-d="0,1" aria-label="Down">↓</button><button type="button" data-d="1,0" aria-label="Right">→</button></div>
+   <p id="score" role="status"></p><button id="again" class="ghost" type="button">Play again</button></div>
+ </div>
+</section>
+<section id="services"><h2>We can also build for you</h2><div class="grid" id="servicesList"></div></section>
+<section id="order"><h2>Book or order</h2>
+ <form id="f" class="card">
+  <label class="stack">Name<input id="nm" required maxlength="80"></label>
+  <label class="stack">Phone number (for young students, a parent's number)<input id="ph" type="tel" required maxlength="20"></label>
+  <label class="stack">What do you need?<select id="kind"></select></label>
+  <label class="stack">Details<textarea id="det" rows="4" maxlength="1000" placeholder="Age, sizes, delivery date..."></textarea></label>
+  <button>Send request</button><p id="st" role="status"></p>
+ </form>
+</section>
+<footer>Botrix <a id="fb" target="_blank" rel="noopener" hidden>Our Facebook page</a></footer>
+</main>
+<a id="wa" class="btn" target="_blank" rel="noopener" hidden>WhatsApp us</a>
+<script src="config.js"></script>
+<script src="common.js?v=4"></script>
+<script>
+token=""; // The client page never signs in
+// circuit
+$('sw').onclick=()=>{const on=$('circuit').classList.toggle('lit');$('sw').textContent=on?'Turn the switch off':'Turn the switch on';$('sw').setAttribute('aria-pressed',on)};
+$('power').oninput=e=>$('circuit').style.setProperty('--p',e.target.value/100);
+// content
+let items=[['course','Electronics','Electronics basics and circuits on a breadboard.'],['course','Arduino','Write code that drives lights and motors and reads sensors.'],['course','UGV','Build a robot car and control it.'],['service','Engineering projects','Any engineering project.'],['service','3D printing','From your file or your idea.'],['service','Design','To your sizes.'],['service','Wood and acrylic cutting','Cut to your size.']].map(([type,title,details])=>({type,title,details,price:''}));
+function render(){
+ const card=(x,n)=>el('article',{className:'card'},...(n?[el('span',{className:'num',textContent:n})]:[]),el('h3',{textContent:x.title}),el('p',{textContent:x.details}),el('p',{className:'price',textContent:x.price}),
+  el('button',{type:'button',textContent:n?'Book':'Order',onclick:()=>{$('kind').value=(n?'Book: ':'Order: ')+x.title;$('order').scrollIntoView();$('nm').focus({preventScroll:true})}}));
+ const c=items.filter(x=>x.type==='course'),s=items.filter(x=>x.type==='service');
+ $('courses').replaceChildren(...c.map((x,i)=>card(x,i+1)));
+ $('servicesList').replaceChildren(...s.map(x=>card(x)));
+ $('kind').replaceChildren(...c.map(x=>el('option',{textContent:'Book: '+x.title})),...s.map(x=>el('option',{textContent:'Order: '+x.title})),el('option',{textContent:'Something else'}));
+}
+render();
+// Default content stays if upgrade.sql has not run yet
+api('/rest/v1/items?select=*&active=is.true&order=sort,id').then(r=>{items=r;render()}).catch(()=>{});
+api('/rest/v1/settings?select=*').then(([s])=>{if(!s)return;$('headline').textContent=s.headline;$('intro').textContent=s.intro;
+ if(s.facebook.startsWith('https://')){$('fb').href=s.facebook;$('fb').hidden=false}
+ if(s.whatsapp){$('wa').href='https://wa.me/'+s.whatsapp;$('wa').hidden=false}}).catch(()=>{});
+// game
+let pos,leds,moves;
+function draw(){
+ $('board').replaceChildren(...Array.from({length:25},(_,i)=>el('div',{textContent:i===pos?'🤖':leds.has(i)?'💡':''})));
+ $('score').textContent=leds.size?`Moves: ${moves} · Left: ${leds.size}`:`Well done! You got them in ${moves} moves 🎉`;
+}
+function reset(){pos=0;moves=0;leds=new Set();while(leds.size<3)leds.add(1+Math.floor(Math.random()*24));draw()}
+function move(dx,dy){const x=pos%5+dx,y=Math.floor(pos/5)+dy;if(!leds.size||x<0||x>4||y<0||y>4)return;pos=y*5+x;moves++;leds.delete(pos);draw()}
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>move(...b.dataset.d.split(',').map(Number)));
+$('game').addEventListener('keydown',e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d){e.preventDefault();move(...d)}});
+$('again').onclick=reset;reset();
+// order
+$('f').onsubmit=async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;$('st').textContent='Sending...';
+ try{await api('/rest/v1/requests',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:$('nm').value,phone:$('ph').value,kind:$('kind').value,details:$('det').value})});
+  e.target.reset();$('st').textContent='We got your request. We will contact you soon ✅';
+ }catch(_){$('st').textContent='Your request was not sent. Try again or message the Botrix page.'}
+ btn.disabled=false;
+};
+</script>
+</body>
+</html>
